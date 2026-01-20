@@ -1,0 +1,4 @@
+.vscode/
+*.vc.db
+*.sqlite*
+*.db

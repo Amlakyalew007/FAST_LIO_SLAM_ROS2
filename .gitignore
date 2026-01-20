@@ -1,0 +1,12 @@
+build/
+install/
+log/
+.colcon/
+.vscode/
+*.swp
+*.user
+*.cache
+*.vs
+*.idea
+*.vc.db
+.vscode/

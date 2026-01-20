@@ -1,0 +1,111 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+
+Visualization Manager:
+  Class: ""
+  Displays:
+    # Grid
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Normal Cell Count: 0
+      Plane: XY
+      Plane Cell Count: 100
+      Reference Frame: <Fixed Frame>
+
+    # TF
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+      Marker Scale: 1
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+
+    # FAST-LIO Path
+    - Class: rviz_default_plugins/Path
+      Name: FAST-LIO Path
+      Enabled: true
+      Topic:
+        Value: /path
+      Color: 255; 255; 0  # Yellow
+
+    # SC-PGO Optimized Path
+    - Class: rviz_default_plugins/Path
+      Name: SC-PGO Path
+      Enabled: true
+      Topic:
+        Value: /aft_pgo_path
+      Color: 0; 255; 0  # Green
+      Line Width: 0.05
+
+    # FAST-LIO Current Cloud
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Current Cloud
+      Enabled: true
+      Topic:
+        Value: /cloud_registered
+      Size (m): 0.03
+      Color Transformer: Intensity
+      Style: Points
+
+    # SC-PGO Map
+    - Class: rviz_default_plugins/PointCloud2
+      Name: PGO Map
+      Enabled: true
+      Topic:
+        Value: /aft_pgo_map
+      Size (m): 0.05
+      Color Transformer: Intensity
+      Style: Points
+
+    # Loop Closure Markers
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Loop Markers
+      Enabled: true
+      Topic:
+        Value: /loop_markers
+
+    # Loop Scan (current)
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Loop Scan
+      Enabled: true
+      Topic:
+        Value: /loop_scan_local
+      Color: 255; 0; 0  # Red
+      Size (m): 0.1
+
+    # Loop Submap (target)
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Loop Submap
+      Enabled: true
+      Topic:
+        Value: /loop_submap_local
+      Color: 0; 0; 255  # Blue
+      Size (m): 0.1
+      Alpha: 0.5
+
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: camera_init
+    Frame Rate: 30
+
+  Name: root
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 50
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.5
+      Yaw: 0.5

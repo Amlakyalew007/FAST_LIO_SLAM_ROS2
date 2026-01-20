@@ -1,0 +1,32 @@
+# ============================================
+# SC-PGO ROS2 Configuration for Indoor Use
+# ============================================
+
+laser_pgo_node:
+  ros__parameters:
+    # Frame IDs
+    map_frame: "map"
+    odom_frame: "odom"
+    base_frame: "body"
+
+    # Keyframe Selection (smaller gaps for indoor)
+    keyframe_meter_gap: 0.5       # Smaller for indoor
+    keyframe_deg_gap: 5.0         # More frequent rotation keyframes
+
+    # Scan Context Parameters (adjusted for indoor)
+    sc_dist_thres: 0.2            # Stricter for indoor
+    sc_max_radius: 30.0           # Smaller radius for indoor
+
+    # Loop Closure Settings
+    loop_closure_frequency: 2.0   # More frequent for indoor
+    loop_fitness_score_threshold: 0.2  # Stricter for indoor
+
+    # Voxel Filter Settings (finer resolution for indoor)
+    voxel_filter_size: 0.2
+    map_viz_filter_size: 0.1
+
+    # Visualization
+    viz_map_frequency: 0.2
+
+    # File Saving
+    save_directory: "/tmp/sc_pgo_indoor/"

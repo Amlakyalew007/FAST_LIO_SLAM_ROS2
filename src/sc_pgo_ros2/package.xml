@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>sc_pgo_ros2</name>
+  <version>1.0.0</version>
+  <description>
+    Scan Context based Pose Graph Optimization for ROS2.
+    Ported from SC-PGO (https://github.com/JunjeAhn322/SC-PGO).
+    Designed for use with Livox Mid-360 and FAST-LIO2.
+  </description>
+  
+  <maintainer email="your@email.com">Your Name</maintainer>
+  <license>BSD-3-Clause</license>
+  
+  <url type="website">https://github.com/your_username/sc_pgo_ros2</url>
+  <url type="repository">https://github.com/your_username/sc_pgo_ros2</url>
+  
+  <author email="original@author.com">Original SC-PGO Authors</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS2 Core Dependencies -->
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+
+  <!-- TF2 Dependencies -->
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_eigen</depend>
+
+  <!-- PCL Dependencies -->
+  <depend>pcl_conversions</depend>
+  <depend>libpcl-all-dev</depend>
+
+  <!-- OpenCV Dependencies -->
+  <depend>libopencv-dev</depend>
+
+  <!-- Eigen -->
+  <depend>eigen</depend>
+
+  <!-- Testing -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,78 @@
+# ============================================
+# SC-PGO ROS2 Configuration for Livox Mid-360
+# ============================================
+
+laser_pgo_node:
+  ros__parameters:
+    # ========================================
+    # Frame IDs
+    # ========================================
+    map_frame: "map"
+    odom_frame: "odom"
+    base_frame: "body"  # Livox Mid-360 uses "body" as base frame
+
+    # ========================================
+    # Keyframe Selection
+    # ========================================
+    # A new keyframe is created when translation OR rotation exceeds threshold
+    keyframe_meter_gap: 1.0     # Distance threshold (meters)
+    keyframe_deg_gap: 10.0      # Rotation threshold (degrees)
+
+    # ========================================
+    # Scan Context Parameters
+    # ========================================
+    # Distance threshold for loop detection
+    # Lower = stricter matching, fewer false positives
+    # 0.1-0.2: Very strict (may miss some loops)
+    # 0.2-0.4: Balanced (recommended for outdoor)
+    # 0.4-0.6: Relaxed (requires ICP verification)
+    sc_dist_thres: 0.25
+
+    # Maximum radius for scan context descriptor (meters)
+    # 80m for outdoor environments
+    # 20-40m for indoor environments
+    sc_max_radius: 80.0
+
+    # ========================================
+    # Loop Closure Settings
+    # ========================================
+    # Frequency of loop closure detection (Hz)
+    loop_closure_frequency: 1.0
+
+    # Number of keyframes to skip when searching for loops
+    # Prevents detecting recent frames as loops
+    # history_keyframe_search_num: 25
+
+    # ICP fitness score threshold
+    # Lower = stricter ICP matching
+    loop_fitness_score_threshold: 0.3
+
+    # ========================================
+    # Voxel Filter Settings
+    # ========================================
+    # Leaf size for downsampling point clouds (meters)
+    voxel_filter_size: 0.4
+
+    # Leaf size for map visualization
+    map_viz_filter_size: 0.2
+
+    # ========================================
+    # Visualization
+    # ========================================
+    # Frequency of map publishing (Hz)
+    # Lower values reduce CPU load
+    viz_map_frequency: 0.1
+
+    # ========================================
+    # File Saving
+    # ========================================
+    # Directory to save PCD files and poses
+    save_directory: "/tmp/sc_pgo/"
+
+    # ========================================
+    # Advanced GTSAM Settings (optional)
+    # ========================================
+    # These are set internally but can be overridden
+    # prior_noise: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+    # odom_noise: [1e-6, 1e-6, 1e-6, 1e-4, 1e-4, 1e-4]
+    # loop_noise: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
